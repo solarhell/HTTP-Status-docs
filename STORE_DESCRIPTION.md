@@ -1,105 +1,51 @@
-# Chrome Web Store 商店描述
+# Chrome Web Store & Firefox AMO 商店描述（v2.0）
 
 ## 📝 中文版本（简体中文）
 
 ### 简短描述（最多 132 字符）
 ```
-在地址栏显示HTTP状态码，支持重定向追踪、响应头查看和IP显示，开发者必备调试工具
+在工具栏实时查看 HTTP 状态码、完整重定向链、逐跳耗时、响应头与懒加载 GeoIP，隐私优先且支持一键复制给 AI Agent。
 ```
 
 ### 详细描述
 
 ```
-HTTP Status - 开发者必备的HTTP调试工具
+HTTP Status v2.0 — 面向开发者与 AI 时代的轻量化 HTTP 状态诊断扩展
 
-🎯 核心功能
+🎯 核心能力
 
-• 实时显示 HTTP 状态码
-在浏览器地址栏直接显示当前页面的 HTTP 响应状态码（200、301、404、500等），无需打开开发者工具即可快速诊断网页状态。
+• 工具栏高清状态码徽章（16px / 32px HiDPI）
+实时展示当前页面最终 HTTP 状态码（2xx 绿 / 3xx 琥珀 / 4xx-5xx 红 / ERR 异常），发生重定向时右上角叠加简洁角标提示（可在设置中切换为首跳状态码）。
 
-• 完整的重定向链路追踪
-自动追踪并显示页面的完整重定向链路（301/302跳转），清晰展示每一步跳转的状态码和目标地址，帮助开发者快速定位重定向问题。
+• 完整重定向链与精准逐跳耗时
+追踪每一跳重定向（301 / 302 / 303 / 307 / 308），记录 TTFB 与总耗时、fromCache 缓存命中与网络错误终态（如 ERR_TOO_MANY_REDIRECTS），并基于 Non-Authoritative-Reason 精准区分服务端 307/308 与浏览器内部 HSTS 307。
 
-• 详细的响应头信息
-查看完整的 HTTP 响应头信息，包括 Content-Type、Cache-Control、Server 等关键字段，便于调试和优化。
+• 响应头筛选、置顶与一键「复制给 Agent」
+支持大小写不敏感的响应头实时搜索，置顶常用 CDN/缓存/链路排障头（cache-control、cf-cache-status、cf-ray、x-request-id、server、strict-transport-security 等）；支持一键复制已脱敏的 Markdown / JSON 诊断包（自动检测重定向循环、协议降级、缺 HSTS、缓存未命中等异常）与单跳脱敏 curl 复现命令。
 
-• 服务器 IP 地址显示
-显示当前网站的服务器 IP 地址，快速了解服务器部署信息。
+• 懒加载服务器 GeoIP 归属联动（可选）
+仅在您主动打开弹窗或展开历史记录时，对公网服务器 IP 按需查询归属地与 ASN（默认对接 https://geoip.solarhell.com，支持 1 小时会话级缓存与自托管地址，也可在设置中一键完全关闭）。所有私网/局域网、Loopback、CGNAT、Link-Local 与 IPv6 ULA 地址均在客户端本地拦截标注，绝不发往公网。
 
-• 状态码颜色区分
-根据状态码类型自动着色：
-  - 绿色：2xx 成功响应
-  - 橙色：3xx 重定向
-  - 红色：4xx/5xx 错误
+• 会话级历史记录（仅存内存）与导出
+独立会话历史页支持按 URL、状态码、错误与仅看重定向筛选，支持 JSON / JSONL 导出与 URL 参数直达。所有历史仅保存在 browser.storage.session 内存中，关闭浏览器自动清空，且无痕/隐私窗口始终排除。
 
-✨ 产品特性
+• 隐私优先的 Set-Cookie 双模式
+默认「隐藏模式」不挂载 extraHeaders 且彻底过滤 Set-Cookie；可选「脱敏属性模式」仅在内存中提取 HttpOnly / Secure / SameSite / Domain / Path / Max-Age 与值长度，立即丢弃明文，RFC 6265 无名 Cookie 自动掩码为 (unnamed)。
 
-✅ 轻量级设计 - 零外部依赖，不影响浏览器性能
-✅ 隐私安全 - 所有数据本地处理，不收集任何用户信息
-✅ 开源透明 - 完整源代码开放在 GitHub，可自由审查
-✅ Manifest V3 - 使用 Chrome 最新扩展标准，安全可靠
-✅ TypeScript 开发 - 类型安全，代码质量有保障
-
-👨‍💻 适用人群
-
-• Web 开发者 - 快速调试 HTTP 状态和重定向问题
-• 前端工程师 - 检查 API 请求和资源加载状态
-• 测试工程师 - 验证页面响应和错误处理
-• 运维人员 - 监控服务器响应和部署状态
-• SEO 优化师 - 检查重定向链路和页面状态码
+• 中英双语与深色模式
+完整支持简体中文与 English 界面切换，以及浅色 / 深色 / 跟随系统主题（全页面符合 WCAG AA 对比度）。
 
 🔒 隐私承诺
+• 零 Content Script：绝不向任何网页注入脚本或修改 DOM
+• 零持久历史：不落盘浏览历史，无痕标签页严格排除
+• 零 Cookie 明文存储：任何存储、导出与诊断拷贝均不含原始 Cookie 值
+• 完整隐私政策：https://solarhell.github.io/HTTP-Status-docs/privacy-policy.html
 
-HTTP Status 严格遵守用户隐私：
-• 不收集任何个人信息或浏览数据
-• 所有数据仅在本地浏览器中处理
-• 不连接任何外部服务器
-• 不使用任何追踪或分析工具
-• 完整的隐私政策：https://github.com/maicong/HTTP-Status
+📌 数据归属声明
+本产品包含由 MaxMind 创建的 GeoLite2 数据，可从 https://www.maxmind.com 获取。
 
-🛠️ 技术实现
-
-• Manifest V3 - Chrome 最新扩展规范
-• TypeScript - 类型安全的代码
-• Vite 构建 - 快速的开发体验
-• 零依赖 - 纯原生 API 实现
-
-📖 使用方法
-
-1. 安装扩展后，地址栏右侧会显示扩展图标
-2. 访问任意网页，图标会自动显示当前页面的 HTTP 状态码
-3. 点击扩展图标，查看详细的响应头信息和重定向链路
-4. 状态码会根据类型自动着色，方便快速识别
-
-🌟 开源项目
-
-HTTP Status 是一个完全开源的项目：
-• GitHub: https://github.com/maicong/HTTP-Status
-• 欢迎提交 Issue 和 Pull Request
-• MIT 开源许可证
-
-💡 使用场景示例
-
-✓ 检查网站是否正常访问（200 状态）
-✓ 调试重定向问题（301/302 跳转链路）
-✓ 定位 404 错误页面
-✓ 排查 500 服务器错误
-✓ 验证 CDN 和缓存配置
-✓ 检查 API 接口响应状态
-✓ SEO 优化中检查重定向设置
-
-🆘 支持与反馈
-
-遇到问题或有建议？
-• GitHub Issues: https://github.com/maicong/HTTP-Status/issues
-• 项目主页: https://github.com/maicong/HTTP-Status
-
-如果这个扩展对你有帮助，欢迎在 GitHub 上给个 Star ⭐
-
----
-
-致谢：
-原始代码灵感来自 Redirect Path，现已完全重构为 Manifest V3 + TypeScript 版本。
+🆘 反馈与支持
+https://github.com/solarhell/HTTP-Status-docs/issues
 ```
 
 ---
@@ -108,124 +54,59 @@ HTTP Status 是一个完全开源的项目：
 
 ### Short Description (Max 132 characters)
 ```
-Display HTTP status codes in address bar. Track redirects, view headers & IPs. Essential dev tool.
+Inspect HTTP status codes, redirect chains, timings, headers & lazy GeoIP in your toolbar. Privacy-first & AI Agent-friendly.
 ```
 
 ### Detailed Description
 
 ```
-HTTP Status - Essential HTTP Debugging Tool for Developers
+HTTP Status v2.0 — Privacy-First HTTP Status, Redirect Chain & Header Inspector
 
 🎯 Core Features
 
-• Real-time HTTP Status Display
-Display HTTP response status codes (200, 301, 404, 500, etc.) directly in the browser address bar, allowing quick diagnosis without opening developer tools.
+• Crisp 16px / 32px HiDPI Toolbar Status Badge
+Displays the final HTTP status code (2xx green, 3xx amber, 4xx/5xx red, ERR on network failure) with a subtle redirect indicator dot—configurable to show final or first hop status.
 
-• Complete Redirect Chain Tracking
-Automatically track and display the complete redirect chain (301/302 redirects), clearly showing the status code and target URL of each jump, helping developers quickly locate redirect issues.
+• Full Redirect Chain & Accurate Per-Hop Timings
+Tracks every redirect hop (301/302/303/307/308), TTFB and total duration, fromCache hits, and network errors (such as ERR_TOO_MANY_REDIRECTS), accurately distinguishing real server 307/308 responses from browser-internal HSTS redirects via Non-Authoritative-Reason.
 
-• Detailed Response Headers
-View complete HTTP response header information, including key fields like Content-Type, Cache-Control, Server, etc., for easy debugging and optimization.
+• Fast Header Search, Pinned Diagnostics & Copy for Agent
+Case-insensitive header filtering with configurable pinned diagnostic headers (cache-control, cf-cache-status, cf-ray, x-request-id, via, alt-svc, server, strict-transport-security, etc.). One-click Copy for Agent exports a sanitized Markdown or JSON diagnostic bundle (with automatic anomaly detection and optional all-headers toggle) plus sanitized per-hop curl reproduction commands.
 
-• Server IP Address Display
-Show the server IP address of the current website to quickly understand server deployment information.
+• Optional Lazy-Loaded Server GeoIP (geoip.solarhell.com)
+Triggered strictly on demand when opening the Popup or expanding a Session History entry—never in the background. Only public server IP literals are sent (never URLs, domains, headers, or cookies). All private/LAN (RFC 1918), Loopback, CGNAT, Link-Local, and IPv6 ULA addresses are intercepted locally and never leave your browser. Includes 1-hour session caching, one-click opt-out, and custom self-hosted endpoint support.
 
-• Color-coded Status Codes
-Automatic color coding by status type:
-  - Green: 2xx successful responses
-  - Orange: 3xx redirects
-  - Red: 4xx/5xx errors
+• Memory-Only Session History & Export
+Standalone Session History page with URL, status class, error, and redirect filtering, URL query deep-links, and JSON/JSONL export. Stored strictly in browser.storage.session (cleared on browser close), with Incognito/Private windows always excluded.
 
-✨ Product Features
+• Two-Mode Set-Cookie Privacy Policy
+Hidden by default (never attaches Chrome extraHeaders and strips all Set-Cookie headers). Optional Redacted (Attributes Only) mode parses security attributes and value length in place while immediately discarding raw cookie values, masking RFC 6265 unnamed cookies as (unnamed).
 
-✅ Lightweight Design - Zero external dependencies, no browser performance impact
-✅ Privacy Secure - All data processed locally, no user information collected
-✅ Open Source - Complete source code available on GitHub for free review
-✅ Manifest V3 - Uses Chrome's latest extension standard, safe and reliable
-✅ TypeScript Development - Type-safe with guaranteed code quality
+• Bilingual (English & 简体中文) & Light / Dark Theme
+Full WCAG AA-compliant Light, Dark, and System themes with automatic or manual language selection.
 
-👨‍💻 Target Users
+🔒 Privacy Guarantees
+• Zero Content Scripts — never injects scripts or modifies any webpage
+• No Persistent History — session memory only, Incognito excluded
+• Zero Raw Cookie Persistence — raw Set-Cookie values are never stored or exported
+• Privacy Policy: https://solarhell.github.io/HTTP-Status-docs/privacy-policy.html
 
-• Web Developers - Quick debugging of HTTP status and redirect issues
-• Frontend Engineers - Check API requests and resource loading status
-• QA Engineers - Verify page responses and error handling
-• DevOps Personnel - Monitor server responses and deployment status
-• SEO Specialists - Check redirect chains and page status codes
-
-🔒 Privacy Commitment
-
-HTTP Status strictly respects user privacy:
-• Does not collect any personal information or browsing data
-• All data processed only in local browser
-• Does not connect to any external servers
-• Does not use any tracking or analytics tools
-• Complete privacy policy: https://github.com/maicong/HTTP-Status
-
-🛠️ Technical Implementation
-
-• Manifest V3 - Chrome's latest extension specification
-• TypeScript - Type-safe code
-• Vite Build - Fast development experience
-• Zero Dependencies - Pure native API implementation
-
-📖 How to Use
-
-1. After installing the extension, an icon will appear on the right side of the address bar
-2. Visit any webpage, the icon will automatically display the HTTP status code
-3. Click the extension icon to view detailed response headers and redirect chains
-4. Status codes are automatically color-coded for quick identification
-
-🌟 Open Source Project
-
-HTTP Status is a fully open-source project:
-• GitHub: https://github.com/maicong/HTTP-Status
-• Welcome to submit Issues and Pull Requests
-• MIT Open Source License
-
-💡 Use Case Examples
-
-✓ Check if website is accessible (200 status)
-✓ Debug redirect issues (301/302 redirect chains)
-✓ Locate 404 error pages
-✓ Troubleshoot 500 server errors
-✓ Verify CDN and cache configuration
-✓ Check API endpoint response status
-✓ Check redirect settings in SEO optimization
+📌 Attribution
+This product includes GeoLite2 Data created by MaxMind, available from https://www.maxmind.com.
 
 🆘 Support & Feedback
-
-Have issues or suggestions?
-• GitHub Issues: https://github.com/maicong/HTTP-Status/issues
-• Project Homepage: https://github.com/maicong/HTTP-Status
-
-If this extension helps you, feel free to give it a Star on GitHub ⭐
-
----
-
-Credits:
-Original code inspired by Redirect Path, now completely refactored as Manifest V3 + TypeScript version.
+https://github.com/solarhell/HTTP-Status-docs/issues
 ```
 
 ---
 
-## 📊 商店列表信息速查
+## 📊 商店信息速查
 
-### 分类
-- **主分类**: Developer Tools（开发者工具）
-- **次分类**: Developer Tools
-
-### 语言支持
-- 中文（简体）- Chinese (Simplified)
-- English - 英语
-
-### 关键词建议（用于搜索优化）
-```
-http status, status code, redirect tracker, response headers, developer tools,
-http debugging, web development, 状态码, 重定向追踪, 开发者工具
-```
-
-### 隐私相关
-- **隐私政策 URL**: `https://[你的域名或GitHub Pages]/privacy-policy.html`
-- **数据使用披露**: No data collected
-- **主机权限理由**: Required to monitor HTTP responses on all websites
-```
+- **分类**：Developer Tools
+- **语言**：English、中文（简体）
+- **隐私政策 URL**：`https://solarhell.github.io/HTTP-Status-docs/privacy-policy.html`
+- **推荐截图（1280×800 PNG）**：见 `screenshots/` 目录
+  1. `screenshots/01-popup-redirect-chain-en.png`
+  2. `screenshots/02-popup-dark-zh.png`
+  3. `screenshots/03-session-history.png`
+  4. `screenshots/04-options-center.png`

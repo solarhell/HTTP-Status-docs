@@ -3,8 +3,35 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
     <title>HTTP Status - 隐私政策 / Privacy Policy</title>
     <style>
+        :root {
+            --bg-page: #f5f7fa;
+            --bg-card: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #4b5563;
+            --text-muted: #6b7280;
+            --accent: #1d4ed8;
+            --border: #e5e7eb;
+            --highlight-bg: #eff6ff;
+            --highlight-border: #1d4ed8;
+            --code-bg: #f1f5f9;
+        }
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg-page: #0b1120;
+                --bg-card: #111827;
+                --text-primary: #f8fafc;
+                --text-secondary: #cbd5e1;
+                --text-muted: #94a3b8;
+                --accent: #60a5fa;
+                --border: #1f2937;
+                --highlight-bg: #172554;
+                --highlight-border: #3b82f6;
+                --code-bg: #1e293b;
+            }
+        }
         * {
             margin: 0;
             padding: 0;
@@ -12,73 +39,86 @@
         }
         body {
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-            line-height: 1.6;
-            color: #333;
+            line-height: 1.65;
+            color: var(--text-primary);
             max-width: 900px;
             margin: 0 auto;
             padding: 40px 20px;
-            background: #f5f5f5;
+            background: var(--bg-page);
         }
         .container {
-            background: white;
+            background: var(--bg-card);
             padding: 40px;
-            border-radius: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
         }
         h1 {
-            color: #1a73e8;
-            margin-bottom: 10px;
-            font-size: 32px;
+            color: var(--accent);
+            margin-bottom: 8px;
+            font-size: 30px;
         }
         h2 {
-            color: #1a73e8;
+            color: var(--accent);
             margin-top: 30px;
-            margin-bottom: 15px;
-            font-size: 24px;
-            border-bottom: 2px solid #e8f0fe;
-            padding-bottom: 8px;
+            margin-bottom: 14px;
+            font-size: 22px;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 6px;
         }
         h3 {
-            color: #5f6368;
-            margin-top: 20px;
-            margin-bottom: 10px;
-            font-size: 18px;
+            color: var(--text-primary);
+            margin-top: 18px;
+            margin-bottom: 8px;
+            font-size: 16.5px;
         }
         p {
-            margin-bottom: 15px;
-            color: #5f6368;
+            margin-bottom: 14px;
+            color: var(--text-secondary);
         }
         ul {
-            margin-left: 30px;
-            margin-bottom: 15px;
+            margin-left: 24px;
+            margin-bottom: 14px;
         }
         li {
             margin-bottom: 8px;
-            color: #5f6368;
+            color: var(--text-secondary);
+        }
+        code {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.9em;
+            background: var(--code-bg);
+            color: var(--text-primary);
+            padding: 2px 5px;
+            border-radius: 4px;
+        }
+        a {
+            color: var(--accent);
         }
         .updated {
-            color: #999;
+            color: var(--text-muted);
             font-size: 14px;
-            margin-bottom: 30px;
+            margin-bottom: 24px;
         }
         .language-section {
-            margin-bottom: 60px;
+            margin-bottom: 52px;
         }
         .divider {
             border: 0;
             height: 2px;
-            background: linear-gradient(to right, #1a73e8, transparent);
-            margin: 60px 0;
+            background: linear-gradient(to right, var(--accent), transparent);
+            margin: 52px 0;
         }
         strong {
-            color: #333;
+            color: var(--text-primary);
         }
         .highlight {
-            background: #e8f0fe;
-            padding: 15px;
-            border-left: 4px solid #1a73e8;
+            background: var(--highlight-bg);
+            padding: 15px 18px;
+            border-left: 4px solid var(--highlight-border);
             margin: 20px 0;
-            border-radius: 4px;
+            border-radius: 6px;
+            color: var(--text-primary);
         }
     </style>
 </head>
@@ -87,100 +127,80 @@
         <!-- 中文版本 -->
         <div class="language-section">
             <h1>HTTP Status - 隐私政策</h1>
-            <p class="updated">最后更新日期：2026年2月16日</p>
+            <p class="updated">最后更新日期：2026年12月31日（适用版本：v2.0 及以上）</p>
 
             <div class="highlight">
-                <strong>简要说明：</strong>HTTP Status 扩展不收集、不存储、不传输任何用户个人信息。所有数据仅在您的浏览器本地处理，我们无法访问您的任何数据。
+                <strong>简要说明：</strong>HTTP Status 不收集任何个人身份信息，不向任何网页注入 Content Script，不持久化浏览历史，且绝不存储原始 <code>Set-Cookie</code> 凭据值。仅当您主动开启并触发懒加载 GeoIP 功能时，扩展才会将目标网站的<strong>公网服务器 IP</strong>（绝不含 URL、域名或个人数据）发送至 <code>https://geoip.solarhell.com</code>（可在设置中一键关闭或替换为自托管地址）。
             </div>
 
             <h2>1. 扩展用途</h2>
-            <p>HTTP Status 是一个开发者工具扩展，专门用于在浏览器地址栏中显示当前网页的 HTTP 状态码。该扩展帮助开发者快速了解网页的响应状态、重定向链路和服务器信息。</p>
+            <p>HTTP Status 是一款面向开发者与运维人员的浏览器扩展（支持 Chrome 与 Firefox），用于在浏览器工具栏展示当前网页的 HTTP 状态码、完整重定向链、逐跳耗时、响应头诊断信息以及可选的服务器 IP 归属信息。</p>
 
-            <h2>2. 数据收集与使用</h2>
-            <h3>2.1 我们不收集的数据</h3>
-            <p>HTTP Status 扩展 <strong>不收集、不存储、不传输</strong> 以下任何信息：</p>
+            <h2>2. 数据收集、本地处理与隔离原则</h2>
+            <h3>2.1 我们绝不收集的数据</h3>
+            <p>HTTP Status <strong>不收集、不追踪、不出售、不向广告或分析机构传输</strong>以下任何数据：</p>
             <ul>
-                <li>个人身份信息（姓名、邮箱、电话等）</li>
-                <li>浏览历史记录</li>
-                <li>访问的网站地址（URL）</li>
-                <li>网页内容</li>
-                <li>表单数据或用户输入</li>
-                <li>Cookie 或认证信息</li>
-                <li>地理位置信息</li>
-                <li>任何可识别用户身份的数据</li>
+                <li>个人身份信息（姓名、邮箱、电话、账号等）</li>
+                <li>访问的网页 URL、域名或完整浏览历史</li>
+                <li>网页正文内容、DOM 结构或表单输入</li>
+                <li>原始 <code>Set-Cookie</code> 凭据值、Authorization 或其他认证令牌</li>
+                <li>用户设备精确地理位置或浏览器指纹</li>
             </ul>
 
-            <h3>2.2 本地数据处理</h3>
-            <p>扩展仅在您的浏览器本地处理以下技术数据，<strong>这些数据不会离开您的设备</strong>：</p>
+            <h3>2.2 零 Content Script 与本地内存处理</h3>
             <ul>
-                <li><strong>HTTP 状态码</strong>：当前网页的 HTTP 响应状态（如 200、404 等）</li>
-                <li><strong>响应头信息</strong>：HTTP 响应头（如 Content-Type、Server 等）</li>
-                <li><strong>重定向链路</strong>：页面重定向的跳转记录</li>
-                <li><strong>服务器 IP 地址</strong>：当前网站的服务器 IP（由浏览器提供）</li>
-                <li><strong>扩展设置</strong>：您的个人偏好设置（存储在本地）</li>
+                <li><strong>零网页注入</strong>：本扩展不包含任何 Content Script，绝不向您访问的任何网页注入脚本、样式或 DOM 节点。</li>
+                <li><strong>按标签页内存存储（<code>browser.storage.session</code>）</strong>：每个标签页的 HTTP 状态码、重定向链、耗时、响应头与服务器 IP 仅保存在浏览器会话内存中，关闭标签页或关闭浏览器后自动清除。</li>
+                <li><strong>会话级最近历史（<code>Session History</code>）</strong>：仅保存在 <code>browser.storage.session</code> 内存中，关闭浏览器即自动清空，绝不落盘到 <code>storage.local</code>；<strong>无痕 / 隐私窗口（Incognito）标签页始终被严格排除</strong>，绝不写入会话历史。</li>
+                <li><strong><code>Set-Cookie</code> 隐私保护（双模式）</strong>：
+                    <ul>
+                        <li><strong>隐藏模式（默认）</strong>：Chrome 下不挂载 <code>extraHeaders</code> 监听器，并在入库前彻底过滤全部 <code>Set-Cookie</code> 头。</li>
+                        <li><strong>脱敏属性模式（可选）</strong>：在内存中原地解析安全属性（<code>HttpOnly</code>、<code>Secure</code>、<code>SameSite</code>、<code>Domain</code>、<code>Path</code>、<code>Max-Age</code> 等）与值长度，<strong>立即丢弃原始 Cookie 值</strong>；符合 RFC 6265 的无名 Cookie 自动掩码为 <code>(unnamed)</code>。无论哪种模式，原始 Cookie 明文均不会写入存储、会话历史、导出文件或「复制给 Agent」输出。</li>
+                    </ul>
+                </li>
+                <li><strong>扩展偏好设置（<code>browser.storage.local</code>）</strong>：仅在本地保存您的界面语言、浅色/深色主题、置顶响应头列表、Cookie 模式、图标模式与 GeoIP 开关等非个人配置。</li>
             </ul>
 
-            <h2>3. 权限说明</h2>
-            <p>HTTP Status 请求以下浏览器权限，仅用于实现核心功能：</p>
-
-            <h3>3.1 webRequest（网络请求监听）</h3>
+            <h2>3. 可选懒加载 GeoIP 服务（<code>geoip.solarhell.com</code>）</h2>
+            <p>自 v2.0 起，HTTP Status 提供可选的服务器 IP 归属地与 ASN 展示功能，默认连接 <code>https://geoip.solarhell.com</code>。该功能遵循以下严格隐私约束：</p>
             <ul>
-                <li><strong>用途</strong>：监听 HTTP 请求和响应，获取状态码和响应头信息</li>
-                <li><strong>范围</strong>：仅读取 HTTP 响应的元数据（状态码、响应头）</li>
-                <li><strong>限制</strong>：不读取、不修改网页内容或请求正文</li>
+                <li><strong>严格懒加载（按需触发）</strong>：仅在您主动点击打开扩展弹窗（Popup）或手动展开某条会话历史详情时触发，<strong>绝不会</strong>在后台浏览网页时自动发送任何外部请求。</li>
+                <li><strong>仅发送公网服务器 IP</strong>：请求仅包含目标网站的公网服务器 IP 字面量（单 IP 使用 <code>GET /api/v1/ip/&lt;ip&gt;</code>，多跳重定向链使用批量 <code>POST /api/v1/batch</code>，附带来源标识 <code>X-GeoIP-Purpose: ext_popup</code>）。<strong>绝不发送</strong>您访问的完整 URL、域名、路径、响应头、Cookie 或任何用户身份信息。</li>
+                <li><strong>非公网 IP 本地拦截</strong>：发起任何网络请求前，扩展会在客户端本地拦截全部非公网地址——包括 RFC 1918 私网（<code>10.0.0.0/8</code>、<code>172.16.0.0/12</code>、<code>192.168.0.0/16</code>）、Loopback（<code>127.0.0.0/8</code>、<code>::1</code>）、CGNAT（<code>100.64.0.0/10</code>）、Link-Local（<code>169.254.0.0/16</code>、<code>fe80::/10</code>）、IPv6 ULA（<code>fc00::/7</code>）、Multicast、Unspecified 与文档保留地址——直接在本地标注作用域（如「私网 / 局域网」），<strong>绝不将内网/局域网 IP 发往公网</strong>。</li>
+                <li><strong>会话级本地缓存</strong>：查询结果在 <code>browser.storage.session</code> 中最多缓存 1 小时（IPv6 按 <code>/64</code> 前缀复用），关闭浏览器即自动清除，以减少重复请求。</li>
+                <li><strong>一键关闭与自托管支持</strong>：您可以在扩展「设置（Options）」中<strong>一键关闭</strong> GeoIP 查询（关闭后扩展保持 100% 离线、零外部请求），也可以将服务基地址替换为自己部署的 GeoIP 实例。</li>
             </ul>
 
-            <h3>3.2 storage（本地存储）</h3>
+            <h2>4. 第三方数据归属声明（MaxMind GeoLite2）</h2>
+            <p>GeoIP 查询结果由 <code>solarhell/geoip</code> 服务提供，其底层地理位置与 ASN 数据包含 MaxMind GeoLite2 数据库：</p>
+            <div class="highlight">
+                本产品包含由 MaxMind 创建的 GeoLite2 数据，可从 <a href="https://www.maxmind.com" target="_blank" rel="noreferrer">https://www.maxmind.com</a> 获取。
+            </div>
+
+            <h2>5. 权限说明</h2>
+            <p>HTTP Status 遵循最小权限原则，仅申请以下必需权限：</p>
             <ul>
-                <li><strong>用途</strong>：保存扩展的配置选项和用户偏好设置</li>
-                <li><strong>范围</strong>：仅存储扩展相关的设置数据（如显示选项、调试模式等）</li>
-                <li><strong>限制</strong>：数据完全存储在本地，不同步到任何服务器</li>
+                <li><strong><code>webRequest</code></strong>：仅用于只读监听主文档（<code>main_frame</code>）HTTP 响应元数据（状态码、重定向目标、耗时、响应头与服务器 IP），不读取或修改请求/响应正文，不拦截阻断请求。</li>
+                <li><strong><code>storage</code></strong>：使用 <code>storage.local</code> 保存您的扩展偏好设置，使用 <code>storage.session</code> 临时存放当前会话的标签页状态、会话历史与 1 小时 GeoIP 缓存。</li>
+                <li><strong><code>host_permissions</code>（<code>http://*/*</code>、<code>https://*/*</code>）</strong>：使扩展能够在您访问的任意 HTTP/HTTPS 网站上捕获主文档状态码，并支持访问用户配置的 GeoIP 服务端点；不向网页注入任何脚本。</li>
             </ul>
 
-            <h3>3.3 tabs（标签页访问）</h3>
+            <h2>6. 数据共享与安全</h2>
             <ul>
-                <li><strong>用途</strong>：获取当前标签页的基本信息（ID、URL），以便正确显示对应的 HTTP 状态</li>
-                <li><strong>范围</strong>：仅读取标签页元数据</li>
-                <li><strong>限制</strong>：不读取标签页内容，不修改标签页</li>
-            </ul>
-
-            <h3>3.4 host_permissions（主机权限）</h3>
-            <ul>
-                <li><strong>用途</strong>：访问所有网站的 HTTP 响应信息</li>
-                <li><strong>说明</strong>：由于用户可能访问任何网站，扩展需要此权限才能在所有网站上工作</li>
-                <li><strong>限制</strong>：仅读取 HTTP 元数据，不访问网页内容</li>
-            </ul>
-
-            <h2>4. 数据共享</h2>
-            <p><strong>我们不与任何第三方共享数据。</strong></p>
-            <p>由于扩展不收集任何数据，因此没有数据被共享、出售或传输给任何第三方机构、广告商或数据分析公司。</p>
-
-            <h2>5. 数据安全</h2>
-            <ul>
-                <li>所有数据处理完全在您的浏览器本地进行</li>
-                <li>扩展不包含任何追踪代码或分析工具</li>
-                <li>扩展不连接任何外部服务器</li>
-                <li>扩展不使用任何第三方服务或 SDK</li>
-            </ul>
-
-            <h2>6. 用户权利</h2>
-            <p>您可以随时：</p>
-            <ul>
-                <li>卸载扩展（所有本地数据将被自动删除）</li>
-                <li>清除扩展存储的设置（在扩展设置中）</li>
-                <li>撤销扩展的权限（在浏览器扩展管理页面）</li>
+                <li>我们不向任何广告商、数据经纪商或第三方分析平台出售、出租或共享数据。</li>
+                <li>扩展不含任何第三方追踪脚本、遥测 SDK 或远程执行代码。</li>
+                <li>您可随时在设置中一键清空当前会话历史、关闭 GeoIP 查询、重置默认设置，或卸载扩展以彻底删除全部本地存储数据。</li>
             </ul>
 
             <h2>7. 儿童隐私</h2>
-            <p>本扩展不专门针对 13 岁以下儿童，也不故意收集儿童的任何信息。由于扩展不收集任何数据，因此适合所有年龄段用户使用。</p>
+            <p>本扩展不面向 13 岁以下儿童，也不会刻意收集任何未成年人的个人信息。</p>
 
             <h2>8. 隐私政策变更</h2>
-            <p>如果我们更新此隐私政策，将在此页面发布新版本，并更新"最后更新日期"。重大变更将通过扩展更新说明通知用户。</p>
+            <p>如本隐私政策发生更新，我们将在此页面发布最新版本并更新顶部日期；重大变更将在扩展更新日志中明确说明。</p>
 
             <h2>9. 联系我们</h2>
-            <p>如果您对此隐私政策有任何疑问或建议，请通过以下方式联系我们：</p>
             <ul>
-                <li>GitHub Issues: <a href="https://github.com/solarhell/HTTP-Status-docs/issues">https://github.com/solarhell/HTTP-Status-docs/issues</a></li>
+                <li>GitHub Issues：<a href="https://github.com/solarhell/HTTP-Status-docs/issues">https://github.com/solarhell/HTTP-Status-docs/issues</a></li>
             </ul>
         </div>
 
@@ -189,98 +209,78 @@
         <!-- English Version -->
         <div class="language-section">
             <h1>HTTP Status - Privacy Policy</h1>
-            <p class="updated">Last Updated: February 16, 2026</p>
+            <p class="updated">Last Updated: December 31, 2026 (Applies to v2.0 and later)</p>
 
             <div class="highlight">
-                <strong>TL;DR:</strong> HTTP Status extension does NOT collect, store, or transmit any personal user information. All data is processed locally in your browser, and we have no access to any of your data.
+                <strong>Summary:</strong> HTTP Status does not collect personally identifiable information, injects <strong>zero content scripts</strong> into webpages, does not persist browsing history to disk, and never stores raw <code>Set-Cookie</code> values. When optional lazy GeoIP lookup is enabled and triggered by opening the popup or expanding a history entry, only the target website's <strong>public server IP address</strong> (never URLs, hostnames, cookies, or personal data) is sent to <code>https://geoip.solarhell.com</code>. GeoIP can be disabled in one click or pointed to a self-hosted endpoint in Options.
             </div>
 
             <h2>1. Extension Purpose</h2>
-            <p>HTTP Status is a developer tool extension designed to display the HTTP status code of the current webpage in the browser address bar. This extension helps developers quickly understand the response status, redirect chains, and server information of web pages.</p>
+            <p>HTTP Status is a developer tool extension for Chrome and Firefox that displays the HTTP status code, full redirect chain, per-hop timings, diagnostic response headers, and optional server IP geolocation for the active webpage.</p>
 
-            <h2>2. Data Collection and Use</h2>
-            <h3>2.1 Data We Do NOT Collect</h3>
-            <p>HTTP Status extension <strong>does NOT collect, store, or transmit</strong> any of the following information:</p>
+            <h2>2. Data Handling &amp; Privacy Guarantees</h2>
+            <h3>2.1 Data We Never Collect</h3>
+            <p>HTTP Status <strong>does NOT collect, track, sell, or share</strong> any of the following:</p>
             <ul>
-                <li>Personally identifiable information (name, email, phone, etc.)</li>
-                <li>Browsing history</li>
-                <li>Visited website URLs</li>
-                <li>Web page content</li>
-                <li>Form data or user input</li>
-                <li>Cookies or authentication information</li>
-                <li>Geolocation data</li>
-                <li>Any data that can identify users</li>
+                <li>Personally identifiable information (name, email, phone number, account identifiers, etc.)</li>
+                <li>Visited URLs, hostnames, or persistent browsing history</li>
+                <li>Webpage content, DOM elements, or form inputs</li>
+                <li>Raw <code>Set-Cookie</code> credential values, Authorization headers, or session tokens</li>
+                <li>User device GPS location or browser fingerprints</li>
             </ul>
 
-            <h3>2.2 Local Data Processing</h3>
-            <p>The extension only processes the following technical data locally in your browser. <strong>This data never leaves your device</strong>:</p>
+            <h3>2.2 Zero Content Scripts &amp; Local Session-Only Storage</h3>
             <ul>
-                <li><strong>HTTP Status Codes</strong>: HTTP response status of current webpage (e.g., 200, 404)</li>
-                <li><strong>Response Headers</strong>: HTTP response headers (e.g., Content-Type, Server)</li>
-                <li><strong>Redirect Chains</strong>: Page redirect jump records</li>
-                <li><strong>Server IP Address</strong>: Server IP of current website (provided by browser)</li>
-                <li><strong>Extension Settings</strong>: Your personal preference settings (stored locally)</li>
+                <li><strong>Zero Webpage Injection</strong>: The extension ships zero content scripts and never injects scripts, styles, or DOM nodes into any webpage.</li>
+                <li><strong>Per-Tab Session Storage (<code>browser.storage.session</code>)</strong>: Per-tab HTTP status codes, redirect chains, timings, response headers, and server IPs live strictly in browser session memory and are automatically cleared when a tab or browser closes.</li>
+                <li><strong>Memory-Only Session History</strong>: Recent navigation history is stored solely in <code>browser.storage.session</code> (never persisted to <code>storage.local</code>) and cleared when the browser exits. <strong>Incognito / Private windows are strictly excluded</strong> from Session History.</li>
+                <li><strong>Two-Mode <code>Set-Cookie</code> Privacy Policy</strong>:
+                    <ul>
+                        <li><strong>Hidden (Default)</strong>: Does not register Chrome's <code>extraHeaders</code> listener and strips all <code>Set-Cookie</code> headers completely.</li>
+                        <li><strong>Redacted — Attributes Only (Optional)</strong>: Parses cookie attributes (<code>HttpOnly</code>, <code>Secure</code>, <code>SameSite</code>, <code>Domain</code>, <code>Path</code>, <code>Max-Age</code>, etc.) and value length in place while immediately discarding raw values. RFC 6265 unnamed cookies are masked as <code>(unnamed)</code>. Raw cookie values are never written to storage, Session History, exports, or Copy for Agent output.</li>
+                    </ul>
+                </li>
+                <li><strong>Local Preferences (<code>browser.storage.local</code>)</strong>: Stores only non-personal user settings (language, light/dark theme, pinned diagnostic headers, cookie mode, toolbar icon mode, and GeoIP preferences).</li>
             </ul>
 
-            <h2>3. Permission Explanations</h2>
-            <p>HTTP Status requests the following browser permissions, used solely for core functionality:</p>
-
-            <h3>3.1 webRequest (Network Request Monitoring)</h3>
+            <h2>3. Optional Lazy-Loaded GeoIP Service (<code>geoip.solarhell.com</code>)</h2>
+            <p>Starting in v2.0, HTTP Status includes optional server IP geolocation &amp; ASN enrichment using <code>https://geoip.solarhell.com</code> by default, governed by strict privacy boundaries:</p>
             <ul>
-                <li><strong>Purpose</strong>: Monitor HTTP requests and responses to retrieve status codes and response headers</li>
-                <li><strong>Scope</strong>: Only reads HTTP response metadata (status codes, headers)</li>
-                <li><strong>Limitation</strong>: Does not read or modify web page content or request bodies</li>
+                <li><strong>Strictly Lazy-Loaded (On-Demand Only)</strong>: Lookups are triggered <strong>only</strong> when you open the extension Popup or expand a Session History entry—never automatically in the background as you browse.</li>
+                <li><strong>Public Server IP Only</strong>: Requests transmit solely the remote server's public IP literal (<code>GET /api/v1/ip/&lt;ip&gt;</code> for single hops or <code>POST /api/v1/batch</code> for redirect chains, with header <code>X-GeoIP-Purpose: ext_popup</code>). Visited URLs, domains, paths, response headers, cookies, and personal identifiers are <strong>never</strong> transmitted.</li>
+                <li><strong>Client-Side Non-Public IP Guard</strong>: Before any outbound request, the extension locally intercepts all non-public IP ranges—RFC 1918 private LAN (<code>10.0.0.0/8</code>, <code>172.16.0.0/12</code>, <code>192.168.0.0/16</code>), Loopback (<code>127.0.0.0/8</code>, <code>::1</code>), CGNAT (<code>100.64.0.0/10</code>), Link-Local (<code>169.254.0.0/16</code>, <code>fe80::/10</code>), IPv6 ULA (<code>fc00::/7</code>), Multicast, Unspecified, and Documentation ranges—and displays local scope badges without ever sending private/LAN IPs over the network.</li>
+                <li><strong>1-Hour Session Cache</strong>: Lookup results are cached in <code>browser.storage.session</code> for up to 1 hour (with IPv6 <code>/64</code> prefix coalescing) and cleared on browser exit.</li>
+                <li><strong>One-Click Opt-Out &amp; Self-Hosting</strong>: You can disable GeoIP lookups in one click in Options (making the extension 100% offline with zero external requests) or configure your own self-hosted GeoIP base URL.</li>
             </ul>
 
-            <h3>3.2 storage (Local Storage)</h3>
+            <h2>4. Data Attribution (MaxMind GeoLite2)</h2>
+            <p>GeoIP responses from <code>https://geoip.solarhell.com</code> incorporate MaxMind GeoLite2 databases:</p>
+            <div class="highlight">
+                This product includes GeoLite2 Data created by MaxMind, available from <a href="https://www.maxmind.com" target="_blank" rel="noreferrer">https://www.maxmind.com</a>.
+            </div>
+
+            <h2>5. Permissions Explained</h2>
+            <p>HTTP Status adheres to least-privilege permissions:</p>
             <ul>
-                <li><strong>Purpose</strong>: Save extension configuration options and user preferences</li>
-                <li><strong>Scope</strong>: Only stores extension-related settings (e.g., display options, debug mode)</li>
-                <li><strong>Limitation</strong>: Data is completely stored locally, not synced to any server</li>
+                <li><strong><code>webRequest</code></strong>: Read-only observation of top-level (<code>main_frame</code>) HTTP response metadata (status codes, redirect URLs, timings, response headers, and server IPs). Never reads or alters request/response bodies and never blocks requests.</li>
+                <li><strong><code>storage</code></strong>: Uses <code>storage.local</code> for extension preferences and <code>storage.session</code> for ephemeral per-tab telemetry, memory-only session history, and the 1-hour GeoIP cache.</li>
+                <li><strong><code>host_permissions</code> (<code>http://*/*</code>, <code>https://*/*</code>)</strong>: Required to inspect main-frame HTTP status metadata across arbitrary websites and to query the configured GeoIP endpoint when enabled. Never injects code into webpages.</li>
             </ul>
 
-            <h3>3.3 tabs (Tab Access)</h3>
+            <h2>6. Data Sharing &amp; Security</h2>
             <ul>
-                <li><strong>Purpose</strong>: Get basic information of current tab (ID, URL) to correctly display corresponding HTTP status</li>
-                <li><strong>Scope</strong>: Only reads tab metadata</li>
-                <li><strong>Limitation</strong>: Does not read tab content, does not modify tabs</li>
-            </ul>
-
-            <h3>3.4 host_permissions (Host Permissions)</h3>
-            <ul>
-                <li><strong>Purpose</strong>: Access HTTP response information from all websites</li>
-                <li><strong>Explanation</strong>: Since users may visit any website, the extension needs this permission to work on all websites</li>
-                <li><strong>Limitation</strong>: Only reads HTTP metadata, does not access web page content</li>
-            </ul>
-
-            <h2>4. Data Sharing</h2>
-            <p><strong>We do NOT share data with any third parties.</strong></p>
-            <p>Since the extension does not collect any data, no data is shared, sold, or transmitted to any third-party organizations, advertisers, or data analytics companies.</p>
-
-            <h2>5. Data Security</h2>
-            <ul>
-                <li>All data processing is completely local in your browser</li>
-                <li>Extension contains no tracking code or analytics tools</li>
-                <li>Extension does not connect to any external servers</li>
-                <li>Extension does not use any third-party services or SDKs</li>
-            </ul>
-
-            <h2>6. User Rights</h2>
-            <p>You can at any time:</p>
-            <ul>
-                <li>Uninstall the extension (all local data will be automatically deleted)</li>
-                <li>Clear extension-stored settings (in extension settings)</li>
-                <li>Revoke extension permissions (in browser extension management page)</li>
+                <li>We never sell, rent, or share data with advertisers, data brokers, or third-party analytics platforms.</li>
+                <li>The extension contains no tracking scripts, analytics SDKs, or remotely hosted code.</li>
+                <li>At any time, you can clear Session History, disable GeoIP, reset defaults in Options, or uninstall the extension to remove all local data.</li>
             </ul>
 
             <h2>7. Children's Privacy</h2>
-            <p>This extension is not specifically directed at children under 13 and does not knowingly collect any information from children. Since the extension does not collect any data, it is suitable for users of all ages.</p>
+            <p>This extension is not directed at children under 13 and does not knowingly collect personal information from children.</p>
 
-            <h2>8. Privacy Policy Changes</h2>
-            <p>If we update this privacy policy, we will post the new version on this page and update the "Last Updated" date. Significant changes will be communicated through extension update notes.</p>
+            <h2>8. Changes to This Policy</h2>
+            <p>Updates to this Privacy Policy will be published on this page with an updated revision date. Material changes will also be highlighted in extension release notes.</p>
 
             <h2>9. Contact Us</h2>
-            <p>If you have any questions or suggestions about this privacy policy, please contact us through:</p>
             <ul>
                 <li>GitHub Issues: <a href="https://github.com/solarhell/HTTP-Status-docs/issues">https://github.com/solarhell/HTTP-Status-docs/issues</a></li>
             </ul>
